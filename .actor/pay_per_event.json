@@ -1,0 +1,12 @@
+{
+    "job": {
+        "eventTitle": "Job returned",
+        "eventDescription": "One open job returned by search_company_jobs.",
+        "eventPriceUsd": 0.001
+    },
+    "company-lookup": {
+        "eventTitle": "Company lookup",
+        "eventDescription": "One company found by detect_company_ats.",
+        "eventPriceUsd": 0.002
+    }
+}

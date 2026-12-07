@@ -1,0 +1,26 @@
+{
+    "actorSpecification": 1,
+    "name": "ats-jobs-mcp-server",
+    "title": "Jobs MCP Server: Greenhouse, Lever & Ashby",
+    "description": "MCP server that gives AI agents open jobs from any company's Greenhouse, Lever or Ashby career board.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "usesStandbyMode": true,
+    "inputSchema": {
+        "title": "Actor input schema",
+        "description": "This MCP server takes no input when used through /mcp. The selfTest field is only for health checks.",
+        "type": "object",
+        "schemaVersion": 1,
+        "properties": {
+            "selfTest": {
+                "title": "Self-test companies",
+                "type": "array",
+                "editor": "stringList",
+                "description": "Health check only: company slugs to fetch once, results go to the dataset. Leave empty for normal MCP use."
+            }
+        },
+        "required": []
+    },
+    "dockerfile": "../Dockerfile",
+    "webServerMcpPath": "/mcp"
+}
