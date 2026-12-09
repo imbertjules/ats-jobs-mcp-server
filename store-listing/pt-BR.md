@@ -18,20 +18,20 @@ Servidor MCP para agentes de IA: vagas abertas de qualquer empresa no Greenhouse
 
 Dê ao seu agente de IA (Claude, ChatGPT, Cursor, n8n, qualquer cliente MCP) acesso em tempo real às **vagas abertas em qualquer empresa** que contrata pelo **Greenhouse, Lever ou Ashby**. O agente informa os nomes das empresas, o servidor detecta o ATS e retorna dados de vagas limpos e padronizados.
 
-## Tools
+## Ferramentas
 
-| Tool | O que retorna |
+| Ferramenta | O que retorna |
 | --- | --- |
 | `search_company_jobs` | Vagas abertas de até 25 empresas em uma única chamada: título, localização, indicador de trabalho remoto, departamento, tipo de contratação, salário (quando divulgado), data de publicação, URL de candidatura. Filtros: palavra-chave, localização, somente remoto. |
 | `detect_company_ats` | Qual ATS cada empresa usa (Greenhouse, Lever ou Ashby) e quantas vagas estão abertas. |
 
-## Example prompts
+## Exemplos de pedidos
 
 - "Liste todas as vagas abertas de engenharia na Stripe, na Notion e na Linear que sejam remotas."
-- "Qual dessas 20 startups de fintech está contratando um product designer em Londres?"
+- "Quais dessas 20 startups de fintech estão contratando um product designer em Londres?"
 - "Quantas vagas a Ramp tem abertas agora e em quais departamentos?"
 
-## Connect
+## Conexão
 
 Adicione esta URL ao seu cliente MCP, com o seu token de API da Apify como Bearer token:
 
@@ -41,12 +41,12 @@ https://capable-coach--ats-jobs-mcp-server.apify.actor/mcp
 
 Ou use o servidor MCP da Apify: `https://mcp.apify.com?actors=capable_coach/ats-jobs-mcp-server`.
 
-## Hosted or self-hosted
+## Hospedado ou auto-hospedado
 
 - **Hospedado (o mais fácil):** use a URL acima na [Apify](https://apify.com/capable_coach/ats-jobs-mcp-server). Nada para instalar, você paga por resultado.
 - **Auto-hospedado:** este repositório é o código-fonte completo do Actor da Apify (TypeScript, Streamable HTTP em `/mcp`). Faça o deploy na sua própria conta Apify com `apify push`.
 
-### Claude Desktop / Cursor config
+### Configuração do Claude Desktop / Cursor
 
 ```json
 {
@@ -59,7 +59,7 @@ Ou use o servidor MCP da Apify: `https://mcp.apify.com?actors=capable_coach/ats-
 }
 ```
 
-## Pricing
+## Preços
 
 Pagamento por resultado, sem assinatura:
 
@@ -68,7 +68,7 @@ Pagamento por resultado, sem assinatura:
 
 Buscar 3 empresas com 40 vagas correspondentes custa cerca de $0.04.
 
-## Data source
+## Fonte dos dados
 
 Somente as APIs públicas oficiais das páginas de vagas do Greenhouse, Lever e Ashby. Sem login, sem cookies, sem dados pessoais.
 

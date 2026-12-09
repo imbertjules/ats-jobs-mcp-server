@@ -16,22 +16,22 @@ MCP server pre AI agentov: otvorené pozície akejkoľvek firmy na Greenhouse, L
 
 # Jobs MCP Server: Greenhouse, Lever & Ashby
 
-Dajte svojmu AI agentovi (Claude, ChatGPT, Cursor, n8n, ľubovoľný klient MCP) aktuálny prístup k **otvoreným pozíciám v akejkoľvek firme**, ktorá prijíma ľudí cez **Greenhouse, Lever alebo Ashby**. Agent zadá názvy firiem, server rozpozná ATS a vráti prehľadné, jednotne štruktúrované dáta o pozíciách.
+Dajte svojmu AI agentovi (Claude, ChatGPT, Cursor, n8n, ľubovoľný klient MCP) prístup v reálnom čase k **otvoreným pozíciám v akejkoľvek firme**, ktorá prijíma ľudí cez **Greenhouse, Lever alebo Ashby**. Agent zadá názvy firiem, server rozpozná ATS a vráti prehľadné, jednotne štruktúrované dáta o pozíciách.
 
-## Tools
+## Nástroje
 
-| Tool | Čo vracia |
+| Nástroj | Čo vracia |
 | --- | --- |
-| `search_company_jobs` | Otvorené pozície až pre 25 firiem jedným volaním: názov, lokalita, príznak práce na diaľku, oddelenie, typ úväzku, mzda (ak je zverejnená), dátum zverejnenia, URL na odpoveď na ponuku. Filtre: kľúčové slovo, lokalita, iba práca na diaľku. |
+| `search_company_jobs` | Otvorené pozície až pre 25 firiem jedným volaním: názov, lokalita, príznak práce na diaľku, oddelenie, typ úväzku, mzda (ak je zverejnená), dátum zverejnenia, URL na podanie prihlášky. Filtre: kľúčové slovo, lokalita, iba práca na diaľku. |
 | `detect_company_ats` | Aký ATS firma používa (Greenhouse, Lever alebo Ashby) a koľko má otvorených pozícií. |
 
-## Example prompts
+## Ukážkové dopyty
 
-- „Vypíš všetky otvorené inžinierske pozície v Stripe, Notion a Linear, ktoré sú na diaľku."
-- „Ktorý z týchto 20 fintech startupov hľadá produktového dizajnéra v Londýne?"
-- „Koľko otvorených pozícií má Ramp práve teraz a v akých oddeleniach?"
+- „Vypíš všetky otvorené inžinierske pozície v Stripe, Notion a Linear, ktoré sú na diaľku.“
+- „Ktoré z týchto 20 fintech startupov hľadajú produktového dizajnéra v Londýne?“
+- „Koľko otvorených pozícií má Ramp práve teraz a v akých oddeleniach?“
 
-## Connect
+## Pripojenie
 
 Pridajte túto URL do svojho klienta MCP a ako Bearer token použite svoj API token Apify:
 
@@ -41,12 +41,12 @@ https://capable-coach--ats-jobs-mcp-server.apify.actor/mcp
 
 Alebo použite MCP server Apify: `https://mcp.apify.com?actors=capable_coach/ats-jobs-mcp-server`.
 
-## Hosted or self-hosted
+## Hostované alebo vlastná prevádzka
 
-- **Hostovane (najjednoduchšie):** použite vyššie uvedenú URL na [Apify](https://apify.com/capable_coach/ats-jobs-mcp-server). Nič neinštalujete, platíte za výsledok.
+- **Hostované (najjednoduchšie):** použite vyššie uvedenú URL na [Apify](https://apify.com/capable_coach/ats-jobs-mcp-server). Nič neinštalujete, platíte za výsledok.
 - **Vlastný hosting:** tento repozitár je kompletný zdrojový kód Actora na Apify (TypeScript, Streamable HTTP na `/mcp`). Nasadíte ho do vlastného účtu Apify príkazom `apify push`.
 
-### Claude Desktop / Cursor config
+### Konfigurácia Claude Desktop / Cursor
 
 ```json
 {
@@ -59,7 +59,7 @@ Alebo použite MCP server Apify: `https://mcp.apify.com?actors=capable_coach/ats
 }
 ```
 
-## Pricing
+## Ceny
 
 Platba za výsledok, bez predplatného:
 
@@ -68,7 +68,7 @@ Platba za výsledok, bez predplatného:
 
 Vyhľadanie u 3 firiem so 40 zodpovedajúcimi pozíciami stojí približne $0.04.
 
-## Data source
+## Zdroj údajov
 
 Iba oficiálne verejné API kariérnych stránok Greenhouse, Lever a Ashby. Bez prihlásenia, bez cookies, bez osobných údajov.
 

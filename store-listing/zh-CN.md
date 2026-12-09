@@ -6,7 +6,7 @@
 
 ## Short description (≤300 characters)
 
-让 AI 智能体实时获取任何使用 Greenhouse、Lever 或 Ashby 招聘的公司的在招职位。这是一个 MCP 服务器，提供搜索职位和识别 ATS 两个 tool，返回格式统一、干净的数据。按结果计费，无需订阅。
+让 AI 智能体实时获取任何使用 Greenhouse、Lever 或 Ashby 招聘的公司的在招职位。这是一个 MCP 服务器，提供搜索职位和识别 ATS 两个工具，返回格式统一、干净的数据。按结果计费，无需订阅。
 
 ## SEO description (145–155 characters)
 
@@ -18,9 +18,9 @@
 
 让你的 AI 智能体（Claude、ChatGPT、Cursor、n8n 等任意 MCP 客户端）实时获取**任何公司的在招职位**，只要这些公司通过 **Greenhouse、Lever 或 Ashby** 招聘。智能体只需传入公司名称，服务器就会识别其使用的 ATS，并返回干净、格式统一的职位数据。
 
-## Tools
+## 工具
 
-| Tool | 返回内容 |
+| 工具 | 返回内容 |
 | --- | --- |
 | `search_company_jobs` | 单次调用即可获取最多 25 家公司的在招职位：职位名称、工作地点、是否远程、部门、雇佣类型、薪资（若已公开）、发布日期和申请 URL。可用筛选条件：关键词、地点、仅限远程。 |
 | `detect_company_ats` | 每家公司使用的 ATS（Greenhouse、Lever 或 Ashby），以及当前在招职位数量。 |
@@ -33,7 +33,7 @@
 
 ## 连接方式
 
-将下面的 URL 添加到你的 MCP 客户端，并使用你的 Apify API 令牌作为 bearer token：
+将下面的 URL 添加到你的 MCP 客户端，并使用你的 Apify API 令牌作为 Bearer 令牌：
 
 ```
 https://capable-coach--ats-jobs-mcp-server.apify.actor/mcp
@@ -72,6 +72,6 @@ https://capable-coach--ats-jobs-mcp-server.apify.actor/mcp
 
 仅使用 Greenhouse、Lever 和 Ashby 官方提供的公开招聘看板 API。无需登录，不使用 Cookie，不涉及个人数据。
 
-如果你需要的是批量导出，而不是供智能体调用的 tool，请使用 [Greenhouse, Lever & Ashby Jobs API](https://apify.com/capable_coach/ats-jobs-scraper)。
+如果你需要的是批量导出，而不是供智能体调用的工具，请使用 [Greenhouse, Lever & Ashby Jobs API](https://apify.com/capable_coach/ats-jobs-scraper)。
 
 由 Jules Imbert 维护。有问题或希望支持其他 ATS？欢迎在本仓库中提交 issue。

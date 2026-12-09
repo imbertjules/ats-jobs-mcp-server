@@ -27,8 +27,8 @@ Jobs MCP Server: Greenhouse, Lever & Ashby
 
 ## Παραδείγματα προτροπών
 
-- "Κατάγραψε όλες τις ανοιχτές θέσεις engineering στις Stripe, Notion και Linear που είναι με τηλεργασία."
-- "Ποιες από αυτές τις 20 fintech startups αναζητούν product designer στο Λονδίνο;"
+- "Κατάγραψε όλες τις ανοιχτές θέσεις μηχανικού στις Stripe, Notion και Linear που είναι με τηλεργασία."
+- "Ποιες από αυτές τις 20 νεοφυείς εταιρείες fintech αναζητούν σχεδιαστή προϊόντος στο Λονδίνο;"
 - "Πόσες ανοιχτές θέσεις έχει η Ramp αυτή τη στιγμή και σε ποια τμήματα;"
 
 ## Σύνδεση
@@ -70,7 +70,7 @@ https://capable-coach--ats-jobs-mcp-server.apify.actor/mcp
 
 ## Πηγή δεδομένων
 
-Μόνο τα επίσημα, δημόσια API των πινάκων θέσεων εργασίας των Greenhouse, Lever και Ashby. Χωρίς σύνδεση, χωρίς cookies, χωρίς προσωπικά δεδομένα.
+Μόνο τα επίσημα, δημόσια API των πινάκων θέσεων εργασίας των Greenhouse, Lever και Ashby. Χωρίς σύνδεση λογαριασμού, χωρίς cookies, χωρίς προσωπικά δεδομένα.
 
 Χρειάζεστε μαζική εξαγωγή αντί για εργαλείο πράκτορα; Χρησιμοποιήστε το [Greenhouse, Lever & Ashby Jobs API](https://apify.com/capable_coach/ats-jobs-scraper).
 

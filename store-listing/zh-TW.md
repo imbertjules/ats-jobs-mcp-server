@@ -6,21 +6,21 @@
 
 ## Short description (≤300 characters)
 
-讓 AI 代理即時取得任何使用 Greenhouse、Lever 或 Ashby 徵才的公司的開放職缺。這是一個 MCP 伺服器，提供搜尋職缺與偵測 ATS 兩個 tool，回傳格式統一、乾淨的資料。依結果計費，無需訂閱。
+讓 AI 代理人即時取得任何使用 Greenhouse、Lever 或 Ashby 徵才的公司的開放職缺。這是一個 MCP 伺服器，提供搜尋職缺與偵測 ATS 兩個工具，回傳格式統一、乾淨的資料。依結果計費，無需訂閱。
 
 ## SEO description (145–155 characters)
 
-專為 AI 代理打造的 MCP 伺服器：即時取得 Greenhouse、Lever 與 Ashby 上的開放職缺。只要提供公司名稱即可自動偵測 ATS，並回傳格式統一、乾淨的職缺資料。支援關鍵字、地點與遠端篩選，依結果計費，無需訂閱，可搭配 Claude、ChatGPT、Cursor 與 n8n。
+專為 AI 代理人打造的 MCP 伺服器：即時取得 Greenhouse、Lever 與 Ashby 上的開放職缺。傳入公司名稱即可自動偵測 ATS，回傳格式統一的職缺資料。依結果計費，無需訂閱，可搭配 Claude、ChatGPT、Cursor 與 n8n，並支援依關鍵字、地點與遠端工作篩選。
 
 ## README
 
 # 職缺 MCP 伺服器：Greenhouse、Lever 與 Ashby
 
-讓您的 AI 代理（Claude、ChatGPT、Cursor、n8n 等任何 MCP 用戶端）即時取得**任何公司的開放職缺**，只要該公司透過 **Greenhouse、Lever 或 Ashby** 徵才。代理只需傳入公司名稱，伺服器就會偵測其使用的 ATS，並回傳乾淨、格式統一的職缺資料。
+讓您的 AI 代理人（Claude、ChatGPT、Cursor、n8n 等任何 MCP 用戶端）即時取得**任何公司的開放職缺**，只要該公司透過 **Greenhouse、Lever 或 Ashby** 徵才。代理人只需傳入公司名稱，伺服器就會偵測其使用的 ATS，並回傳乾淨、格式統一的職缺資料。
 
-## Tools
+## 工具
 
-| Tool | 回傳內容 |
+| 工具 | 回傳內容 |
 | --- | --- |
 | `search_company_jobs` | 單次呼叫即可取得最多 25 家公司的開放職缺：職稱、工作地點、是否遠端、部門、僱用類型、薪資（若有公開）、刊登日期與應徵 URL。可用篩選條件：關鍵字、地點、僅限遠端。 |
 | `detect_company_ats` | 每家公司使用的 ATS（Greenhouse、Lever 或 Ashby），以及目前開放的職缺數量。 |
@@ -33,7 +33,7 @@
 
 ## 連線方式
 
-將下方 URL 加入您的 MCP 用戶端，並使用您的 Apify API 權杖作為 bearer token：
+將下方 URL 加入您的 MCP 用戶端，並使用您的 Apify API 令牌作為 Bearer 令牌：
 
 ```
 https://capable-coach--ats-jobs-mcp-server.apify.actor/mcp
@@ -72,6 +72,6 @@ https://capable-coach--ats-jobs-mcp-server.apify.actor/mcp
 
 僅使用 Greenhouse、Lever 與 Ashby 官方提供的公開徵才看板 API。無需登入，不使用 Cookie，也不涉及個人資料。
 
-如果您需要的是批次匯出，而不是供代理呼叫的 tool，請使用 [Greenhouse, Lever & Ashby Jobs API](https://apify.com/capable_coach/ats-jobs-scraper)。
+如果您需要的是批次匯出，而不是供代理人呼叫的工具，請使用 [Greenhouse, Lever & Ashby Jobs API](https://apify.com/capable_coach/ats-jobs-scraper)。
 
 由 Jules Imbert 維護。有問題或希望支援其他 ATS？歡迎在本儲存庫中提交 issue。

@@ -16,14 +16,14 @@ AI エージェントに Greenhouse・Lever・Ashby の最新の公開求人を�
 
 # 求人 MCP サーバー: Greenhouse・Lever・Ashby
 
-お使いの AI エージェント(Claude、ChatGPT、Cursor、n8n など、あらゆる MCP クライアント)から、**Greenhouse、Lever、Ashby** を通じて採用を行っている**あらゆる企業の公開求人**にリアルタイムでアクセスできます。エージェントが企業名を渡すと、サーバーが利用中の ATS を判別し、整形済みで統一された形式の求人データを返します。
+お使いの AI エージェント（Claude、ChatGPT、Cursor、n8n など、あらゆる MCP クライアント）から、**Greenhouse、Lever、Ashby** を通じて採用を行っている**あらゆる企業の公開求人**にリアルタイムでアクセスできます。エージェントが企業名を渡すと、サーバーが利用中の ATS を判別し、整形済みで統一された形式の求人データを返します。
 
 ## ツール
 
 | ツール | 返される内容 |
 | --- | --- |
-| `search_company_jobs` | 最大 25 社分の公開求人を 1 回の呼び出しで取得します。職種名、勤務地、リモート可否フラグ、部門、雇用形態、給与(公開されている場合)、掲載日、応募 URL を含みます。フィルター: キーワード、勤務地、リモートのみ。 |
-| `detect_company_ats` | 各企業が利用している ATS(Greenhouse、Lever、Ashby のいずれか)と、現在公開中の求人数を返します。 |
+| `search_company_jobs` | 最大 25 社分の公開求人を 1 回の呼び出しで取得します。職種名、勤務地、リモート可否、部門、雇用形態、給与（公開されている場合）、掲載日、応募 URL を含みます。フィルター: キーワード、勤務地、リモートのみ。 |
+| `detect_company_ats` | 各企業が利用している ATS（Greenhouse、Lever、Ashby のいずれか）と、現在公開中の求人数を返します。 |
 
 ## プロンプト例
 
@@ -33,7 +33,7 @@ AI エージェントに Greenhouse・Lever・Ashby の最新の公開求人を�
 
 ## 接続方法
 
-MCP クライアントに次の URL を追加し、お持ちの Apify API トークンを bearer token として指定してください。
+MCP クライアントに次の URL を追加し、お持ちの Apify API トークンを Bearer トークンとして指定してください。
 
 ```
 https://capable-coach--ats-jobs-mcp-server.apify.actor/mcp
@@ -44,7 +44,7 @@ https://capable-coach--ats-jobs-mcp-server.apify.actor/mcp
 ## ホスト型とセルフホスト型
 
 - **ホスト型(最も簡単):** [Apify](https://apify.com/capable_coach/ats-jobs-mcp-server) 上の上記 URL を利用します。インストールは不要で、結果ごとの従量課金です。
-- **セルフホスト型:** このリポジトリは Apify Actor の完全なソースコードです(TypeScript、`/mcp` で Streamable HTTP を提供)。`apify push` でご自身の Apify アカウントにデプロイできます。
+- **セルフホスト型:** このリポジトリは Apify Actor の完全なソースコードです（TypeScript、`/mcp` で Streamable HTTP を提供）。`apify push` でご自身の Apify アカウントにデプロイできます。
 
 ### Claude Desktop / Cursor の設定
 
@@ -74,4 +74,4 @@ Greenhouse、Lever、Ashby が公式に提供している公開求人ボード A
 
 エージェント用ツールではなく、一括エクスポートが必要な場合は [Greenhouse, Lever & Ashby Jobs API](https://apify.com/capable_coach/ats-jobs-scraper) をご利用ください。
 
-メンテナー: Jules Imbert。ご質問や、対応してほしい ATS がある場合は、このリポジトリで issue を作成してください。
+保守: Jules Imbert。ご質問や、対応してほしい ATS がある場合は、このリポジトリで issue を作成してください。

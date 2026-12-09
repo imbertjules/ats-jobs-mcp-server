@@ -6,7 +6,7 @@
 
 ## Short description (≤300 characters)
 
-תנו לסוכן ה-AI שלכם גישה חיה למשרות פתוחות בכל חברה שמגייסת דרך Greenhouse, Lever או Ashby. שרת MCP עם שני tools: חיפוש משרות וזיהוי ה-ATS של החברה. נתונים אחידים ונקיים, תשלום לפי תוצאה וללא מנוי.
+תנו לסוכן ה-AI שלכם גישה חיה למשרות פתוחות בכל חברה שמגייסת דרך Greenhouse, Lever או Ashby. שרת MCP עם שני כלים: חיפוש משרות וזיהוי ה-ATS של החברה. נתונים אחידים ונקיים, תשלום לפי תוצאה וללא מנוי.
 
 ## SEO description (145–155 characters)
 
@@ -18,9 +18,9 @@
 
 תנו לסוכן ה-AI שלכם (Claude, ChatGPT, Cursor, n8n או כל לקוח MCP אחר) גישה חיה ל**משרות פתוחות בכל חברה** שמגייסת דרך **Greenhouse, Lever או Ashby**. הסוכן מעביר שמות של חברות, השרת מזהה את מערכת ה-ATS שהן משתמשות בה, ומחזיר נתוני משרות נקיים ואחידים.
 
-## Tools
+## כלים
 
-| Tool | מה הוא מחזיר |
+| כלי | מה הוא מחזיר |
 | --- | --- |
 | `search_company_jobs` | משרות פתוחות של עד 25 חברות בקריאה אחת: שם המשרה, מיקום, סימון עבודה מרחוק, מחלקה, סוג העסקה, שכר (כשהוא מפורסם), תאריך פרסום וכתובת URL להגשת מועמדות. מסננים: מילת מפתח, מיקום, עבודה מרחוק בלבד. |
 | `detect_company_ats` | באיזו מערכת ATS כל חברה משתמשת (Greenhouse, Lever או Ashby) וכמה משרות פתוחות יש לה כרגע. |
@@ -33,7 +33,7 @@
 
 ## חיבור
 
-הוסיפו את הכתובת הבאה ללקוח ה-MCP שלכם, עם טוקן ה-API של Apify שלכם כ-bearer token:
+הוסיפו את הכתובת הבאה ללקוח ה-MCP שלכם, עם טוקן ה-API של Apify שלכם כ-Bearer token:
 
 ```
 https://capable-coach--ats-jobs-mcp-server.apify.actor/mcp
@@ -72,6 +72,6 @@ https://capable-coach--ats-jobs-mcp-server.apify.actor/mcp
 
 רק ממשקי ה-API הציבוריים והרשמיים של לוחות המשרות של Greenhouse, Lever ו-Ashby. ללא התחברות, ללא קובצי cookie וללא מידע אישי.
 
-צריכים ייצוא מרוכז ולא tool לסוכן? השתמשו ב-[Greenhouse, Lever & Ashby Jobs API](https://apify.com/capable_coach/ats-jobs-scraper).
+צריכים ייצוא מרוכז ולא כלי לסוכן? השתמשו ב-[Greenhouse, Lever & Ashby Jobs API](https://apify.com/capable_coach/ats-jobs-scraper).
 
 מתוחזק על ידי Jules Imbert. יש שאלות, או חסרה לכם מערכת ATS? פתחו issue במאגר הזה.

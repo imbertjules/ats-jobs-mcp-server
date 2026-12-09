@@ -4,7 +4,7 @@
 Jobs MCP Server: Greenhouse, Lever & Ashby
 
 ## Short description (Apify Store, ≤300 characters)
-Server MCP che offre agli agenti AI le posizioni aperte di qualsiasi azienda dalla sua pagina carriere su Greenhouse, Lever o Ashby.
+Server MCP che offre agli agenti AI le posizioni aperte di qualsiasi azienda, dalle bacheche carriere su Greenhouse, Lever o Ashby.
 
 ## SEO description (Google, 145–155 characters)
 Server MCP per agenti AI: accedi alle posizioni aperte di qualsiasi azienda che usa Greenhouse, Lever o Ashby. Rileva l'ATS e restituisce dati uniformi.
@@ -12,7 +12,7 @@ Server MCP per agenti AI: accedi alle posizioni aperte di qualsiasi azienda che 
 ## README
 # Jobs MCP Server: Greenhouse, Lever & Ashby
 
-Dai al tuo agente AI (Claude, ChatGPT, Cursor, n8n, qualsiasi client MCP) accesso in tempo reale alle **posizioni aperte di qualsiasi azienda** che assume tramite **Greenhouse, Lever o Ashby**. L'agente passa i nomi delle aziende, il server rileva l'ATS e restituisce dati sulle offerte di lavoro puliti e uniformi.
+Dai al tuo agente AI (Claude, ChatGPT, Cursor, n8n, qualsiasi client MCP) accesso in tempo reale alle **posizioni aperte di qualsiasi azienda** che assume tramite **Greenhouse, Lever o Ashby**. L'agente passa i nomi delle aziende, il server rileva l'ATS e restituisce dati puliti e uniformi sulle offerte di lavoro.
 
 ## Strumenti
 
@@ -37,9 +37,9 @@ https://capable-coach--ats-jobs-mcp-server.apify.actor/mcp
 
 Oppure usa il server MCP di Apify: `https://mcp.apify.com?actors=capable_coach/ats-jobs-mcp-server`.
 
-## Hosted o self-hosted
+## In hosting o self-hosted
 
-- **Hosted (la soluzione più semplice):** usa l'URL qui sopra su [Apify](https://apify.com/capable_coach/ats-jobs-mcp-server). Nulla da installare, paghi per risultato.
+- **In hosting (la soluzione più semplice):** usa l'URL qui sopra su [Apify](https://apify.com/capable_coach/ats-jobs-mcp-server). Nulla da installare, paghi per risultato.
 - **Self-hosted:** questo repository contiene l'intero codice sorgente dell'Actor Apify (TypeScript, Streamable HTTP su `/mcp`). Distribuiscilo sul tuo account Apify con `apify push`.
 
 ### Configurazione per Claude Desktop / Cursor
@@ -70,4 +70,4 @@ Solo le API pubbliche ufficiali delle pagine di offerte di lavoro di Greenhouse,
 
 Ti serve un'esportazione in blocco anziché uno strumento per agenti? Usa [Greenhouse, Lever & Ashby Jobs API](https://apify.com/capable_coach/ats-jobs-scraper).
 
-Manutenzione a cura di Jules Imbert. Domande o un ATS mancante? Apri una issue in questo repository.
+Gestito da Jules Imbert. Domande o un ATS mancante? Apri una issue in questo repository.

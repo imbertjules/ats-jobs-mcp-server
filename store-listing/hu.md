@@ -6,7 +6,7 @@ Jobs MCP Server: Greenhouse, Lever & Ashby
 
 ## Short description (≤300 chars)
 
-MCP-szerver, amellyel az AI-ügynököd valós időben látja bármely Greenhouse-t, Levert vagy Ashbyt használó cég nyitott állásait. Egyszerre akár 25 cégben keres, automatikusan felismeri az ATS-t, és egységes adatot ad vissza. Eredményenként fizetsz, előfizetés nélkül.
+MCP-szerver, amellyel az AI-ügynököd valós időben látja bármely Greenhouse-t, Levert vagy Ashbyt használó cég nyitott állásait. Egyszerre akár 25 cégben keres, automatikusan felismeri az ATS-t, és egységes adatokat ad vissza. Eredményenként fizetsz, előfizetés nélkül.
 
 ## SEO description (145-155 chars)
 
@@ -44,7 +44,7 @@ Vagy használd az Apify MCP-szerverét: `https://mcp.apify.com?actors=capable_co
 ## Felhőben vagy saját üzemeltetésben
 
 - **Felhőben (a legegyszerűbb):** használd a fenti URL-t az [Apify](https://apify.com/capable_coach/ats-jobs-mcp-server) platformon. Nincs mit telepíteni, eredményenként fizetsz.
-- **Saját üzemeltetésben:** ez a tárhely az Apify Actor teljes forráskódját tartalmazza (TypeScript, Streamable HTTP a `/mcp` útvonalon). Telepítsd a saját Apify-fiókodba az `apify push` paranccsal.
+- **Saját üzemeltetésben:** ez a repozitórium az Apify Actor teljes forráskódját tartalmazza (TypeScript, Streamable HTTP a `/mcp` útvonalon). Tedd közzé a saját Apify-fiókodban az `apify push` paranccsal.
 
 ### Claude Desktop / Cursor konfiguráció
 
@@ -74,4 +74,4 @@ Kizárólag a Greenhouse, a Lever és az Ashby hivatalos, nyilvános állásport
 
 Köteges exportra van szükséged ügynökeszköz helyett? Használd a [Greenhouse, Lever & Ashby Jobs API](https://apify.com/capable_coach/ats-jobs-scraper) Actort.
 
-Karbantartó: Jules Imbert. Kérdésed van, vagy hiányzik egy ATS? Nyiss egy issue-t ebben a tárhelyben.
+Karbantartó: Jules Imbert. Kérdésed van, vagy hiányzik egy ATS? Nyiss egy issue-t ebben a repozitóriumban.

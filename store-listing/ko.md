@@ -6,7 +6,7 @@
 
 ## Short description (≤300 characters)
 
-AI 에이전트가 Greenhouse, Lever, Ashby로 채용하는 모든 기업의 공개 채용 공고를 실시간으로 조회할 수 있는 MCP 서버입니다. 공고 검색과 ATS 감지, 두 가지 tool을 제공하며 일관된 형식의 깔끔한 데이터를 반환합니다. 결과당 과금, 구독 없음.
+AI 에이전트가 Greenhouse, Lever, Ashby로 채용하는 모든 기업의 공개 채용 공고를 실시간으로 조회할 수 있는 MCP 서버입니다. 공고 검색과 ATS 감지, 두 가지 도구를 제공하며 일관된 형식의 깔끔한 데이터를 반환합니다. 결과당 과금, 구독 없음.
 
 ## SEO description (145–155 characters)
 
@@ -18,9 +18,9 @@ AI 에이전트에 Greenhouse, Lever, Ashby의 최신 공개 채용 공고를 �
 
 AI 에이전트(Claude, ChatGPT, Cursor, n8n 등 모든 MCP 클라이언트)가 **Greenhouse, Lever 또는 Ashby**로 채용하는 **모든 기업의 공개 채용 공고**를 실시간으로 조회할 수 있도록 해 줍니다. 에이전트가 회사 이름을 전달하면 서버가 해당 기업의 ATS를 감지하고, 정제된 일관된 형식의 채용 데이터를 반환합니다.
 
-## Tools
+## 도구
 
-| Tool | 반환 내용 |
+| 도구 | 반환 내용 |
 | --- | --- |
 | `search_company_jobs` | 한 번의 호출로 최대 25개 기업의 공개 채용 공고를 반환합니다. 직무명, 근무지, 원격 근무 여부, 부서, 고용 형태, 급여(공개된 경우), 게시일, 지원 URL이 포함됩니다. 필터: 키워드, 근무지, 원격 근무만. |
 | `detect_company_ats` | 각 기업이 사용하는 ATS(Greenhouse, Lever 또는 Ashby)와 현재 진행 중인 채용 공고 수를 반환합니다. |
@@ -72,6 +72,6 @@ https://capable-coach--ats-jobs-mcp-server.apify.actor/mcp
 
 Greenhouse, Lever, Ashby가 공식적으로 제공하는 공개 채용 보드 API만 사용합니다. 로그인, 쿠키, 개인정보는 사용하지 않습니다.
 
-에이전트용 tool이 아니라 일괄 내보내기가 필요하시다면 [Greenhouse, Lever & Ashby Jobs API](https://apify.com/capable_coach/ats-jobs-scraper)를 이용해 주세요.
+에이전트용 도구가 아니라 일괄 내보내기가 필요하시다면 [Greenhouse, Lever & Ashby Jobs API](https://apify.com/capable_coach/ats-jobs-scraper)를 이용해 주세요.
 
-관리자: Jules Imbert. 문의 사항이나 지원이 필요한 ATS가 있다면 이 저장소에 issue를 등록해 주세요.
+유지 관리: Jules Imbert. 문의 사항이나 지원이 필요한 ATS가 있다면 이 저장소에 issue를 등록해 주세요.

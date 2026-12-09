@@ -7,7 +7,7 @@ Jobs MCP Server: Greenhouse, Lever & Ashby
 Servidor MCP que ofrece a los agentes de IA las ofertas de empleo abiertas de cualquier empresa que publique en Greenhouse, Lever o Ashby.
 
 ## SEO description (Google, 145–155 characters)
-Servidor MCP para agentes de IA: consulta las ofertas de empleo abiertas de cualquier empresa con Greenhouse, Lever o Ashby. Detecta el ATS y unifica datos
+Servidor MCP para agentes de IA: ofertas de empleo abiertas de cualquier empresa en Greenhouse, Lever o Ashby. Detecta el ATS y unifica los datos.
 
 ## README
 # Jobs MCP Server: Greenhouse, Lever & Ashby
@@ -18,7 +18,7 @@ Da a tu agente de IA (Claude, ChatGPT, Cursor, n8n o cualquier cliente MCP) acce
 
 | Herramienta | Qué devuelve |
 | --- | --- |
-| `search_company_jobs` | Ofertas abiertas de hasta 25 empresas en una sola llamada: título, ubicación, indicador de trabajo remoto, departamento, tipo de contrato, salario (cuando se publica), fecha de publicación, URL de solicitud. Filtros: palabra clave, ubicación, solo remoto. |
+| `search_company_jobs` | Ofertas abiertas de hasta 25 empresas en una sola llamada: título, ubicación, indicador de trabajo remoto, departamento, tipo de contrato, salario (cuando se publica), fecha de publicación, URL de candidatura. Filtros: palabra clave, ubicación, solo remoto. |
 | `detect_company_ats` | Qué ATS usa cada empresa (Greenhouse, Lever o Ashby) y cuántas ofertas tiene abiertas. |
 
 ## Ejemplos de prompts

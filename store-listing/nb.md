@@ -44,7 +44,7 @@ Eller bruk Apify MCP-serveren: `https://mcp.apify.com?actors=capable_coach/ats-j
 ## Driftet for deg eller selvhostet
 
 - **Driftet (enklest):** bruk URL-en ovenfor på [Apify](https://apify.com/capable_coach/ats-jobs-mcp-server). Ingenting å installere, du betaler per resultat.
-- **Selvhostet:** dette repoet er hele kildekoden til Apify-Actoren (TypeScript, Streamable HTTP på `/mcp`). Distribuer den til din egen Apify-konto med `apify push`.
+- **Selvhostet:** dette repoet er hele kildekoden til Apify-Actoren (TypeScript, Streamable HTTP på `/mcp`). Publiser den til din egen Apify-konto med `apify push`.
 
 ### Oppsett for Claude Desktop / Cursor
 
@@ -63,7 +63,7 @@ Eller bruk Apify MCP-serveren: `https://mcp.apify.com?actors=capable_coach/ats-j
 
 Betaling per resultat, uten abonnement:
 
-- $0.001 per returnerte stilling
+- $0.001 per returnert stilling
 - $0.002 per oppdaget selskap
 
 Et søk i 3 selskaper med 40 treff koster omtrent $0.04.

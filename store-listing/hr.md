@@ -66,7 +66,7 @@ Plaćanje po rezultatu, bez pretplate:
 - $0.001 po vraćenom radnom mjestu
 - $0.002 po prepoznatoj tvrtki
 
-Pretraga 3 tvrtke s 40 pogodaka košta oko $0.04.
+Pretraga 3 tvrtke s 40 odgovarajućih oglasa košta oko $0.04.
 
 ## Izvor podataka
 

@@ -15,7 +15,12 @@ const SEO_MIN = 145;
 const SEO_MAX = 155;
 
 function section(text, headingPrefix) {
-  const re = new RegExp(`^## ${headingPrefix}[^\\n]*\\n+([\\s\\S]*?)(?=\\n## |$)`, 'm');
+  // README is the last section and itself contains ## headings, so take it through EOF.
+  if (headingPrefix === 'README') {
+    const re = /^## README[^\n]*\n+([\s\S]*)$/m;
+    return text.match(re)?.[1]?.trim() ?? '';
+  }
+  const re = new RegExp(`^## ${headingPrefix}[^\\n]*\\n+([\\s\\S]*?)(?=\\n## )`, 'm');
   return text.match(re)?.[1]?.trim() ?? '';
 }
 

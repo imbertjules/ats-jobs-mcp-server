@@ -18,14 +18,14 @@ Geben Sie Ihrem KI-Agenten (Claude, ChatGPT, Cursor, n8n, jedem MCP-Client) Live
 
 | Tool | Was es zurückgibt |
 | --- | --- |
-| `search_company_jobs` | Offene Stellen von bis zu 25 Unternehmen in einem Aufruf: Titel, Standort, Remote-Kennzeichen, Abteilung, Beschäftigungsart, Gehalt (sofern veröffentlicht), Veröffentlichungsdatum, Bewerbungs-URL. Filter: Stichwort, Standort, nur Remote. |
+| `search_company_jobs` | Offene Stellen von bis zu 25 Unternehmen in einem Aufruf: Titel, Standort, Remote-Angabe, Abteilung, Beschäftigungsart, Gehalt (sofern veröffentlicht), Veröffentlichungsdatum, Bewerbungs-URL. Filter: Stichwort, Standort, nur Remote. |
 | `detect_company_ats` | Welches ATS jedes Unternehmen nutzt (Greenhouse, Lever oder Ashby) und wie viele Stellen offen sind. |
 
 ## Beispiel-Prompts
 
-- „Liste alle offenen Engineering-Stellen bei Stripe, Notion und Linear auf, die remote sind."
-- „Welche dieser 20 Fintech-Startups suchen einen Product Designer in London?"
-- „Wie viele offene Stellen hat Ramp aktuell, und in welchen Abteilungen?"
+- „Liste alle offenen Engineering-Stellen bei Stripe, Notion und Linear auf, die remote sind.“
+- „Welche dieser 20 Fintech-Startups suchen einen Product Designer in London?“
+- „Wie viele offene Stellen hat Ramp aktuell, und in welchen Abteilungen?“
 
 ## Verbinden
 
@@ -66,7 +66,7 @@ Die Suche in 3 Unternehmen mit 40 passenden Stellen kostet etwa $0.04.
 
 ## Datenquelle
 
-Ausschließlich die offiziellen öffentlichen Jobboard-APIs von Greenhouse, Lever und Ashby. Kein Login, keine Cookies, keine personenbezogenen Daten.
+Ausschließlich die offiziellen öffentlichen Job-Board-APIs von Greenhouse, Lever und Ashby. Kein Login, keine Cookies, keine personenbezogenen Daten.
 
 Sie brauchen einen Batch-Export statt eines Agenten-Tools? Nutzen Sie die [Greenhouse, Lever & Ashby Jobs API](https://apify.com/capable_coach/ats-jobs-scraper).
 

@@ -10,7 +10,7 @@ MCP-server som ger din AI-agent live-åtkomst till lediga jobb hos alla företag
 
 ## SEO description (145-155 chars)
 
-MCP-server för AI-agenter: lediga jobb från Greenhouse, Lever och Ashby. Identifierar ATS automatiskt och ger ren jobbdata. Betala bara per resultat.
+MCP-server för AI-agenter: lediga jobb från Greenhouse, Lever och Ashby. Identifierar ATS automatiskt och ger rena jobbdata. Betala bara per resultat.
 
 ## README
 
@@ -22,7 +22,7 @@ Ge din AI-agent (Claude, ChatGPT, Cursor, n8n eller valfri MCP-klient) live-åtk
 
 | Verktyg | Vad det returnerar |
 | --- | --- |
-| `search_company_jobs` | Lediga jobb för upp till 25 företag i ett enda anrop: titel, plats, distansflagga, avdelning, anställningsform, lön (när den är publicerad), publiceringsdatum och ansökningslänk. Filter: sökord, plats, endast distans. |
+| `search_company_jobs` | Lediga jobb för upp till 25 företag i ett enda anrop: titel, plats, distansmarkering, avdelning, anställningsform, lön (när den är publicerad), publiceringsdatum och ansökningslänk. Filter: sökord, plats, endast distans. |
 | `detect_company_ats` | Vilket ATS varje företag använder (Greenhouse, Lever eller Ashby) och hur många jobb som är lediga. |
 
 ## Exempel på prompter
@@ -70,8 +70,8 @@ En sökning i 3 företag med 40 matchande jobb kostar ungefär $0.04.
 
 ## Datakälla
 
-Endast de officiella, offentliga jobbtavle-API:erna från Greenhouse, Lever och Ashby. Ingen inloggning, inga cookies, inga personuppgifter.
+Endast de officiella, offentliga jobbtavlornas API:er från Greenhouse, Lever och Ashby. Ingen inloggning, inga cookies, inga personuppgifter.
 
-Behöver du en batchexport i stället för ett agentverktyg? Använd [Greenhouse, Lever & Ashby Jobs API](https://apify.com/capable_coach/ats-jobs-scraper).
+Behöver du en batch-export i stället för ett agentverktyg? Använd [Greenhouse, Lever & Ashby Jobs API](https://apify.com/capable_coach/ats-jobs-scraper).
 
 Underhålls av Jules Imbert. Frågor, eller saknas ett ATS? Skapa ett issue i det här repot.

@@ -12,7 +12,7 @@ Serveur MCP pour agents IA : offres d'emploi ouvertes de toute entreprise utilis
 ## README
 # Jobs MCP Server: Greenhouse, Lever & Ashby
 
-Donnez à votre agent IA (Claude, ChatGPT, Cursor, n8n, tout client MCP) un accès en direct aux **offres d'emploi ouvertes de toute entreprise** qui recrute via **Greenhouse, Lever ou Ashby**. L'agent transmet des noms d'entreprises, le serveur détecte l'ATS et renvoie des données d'offres propres et uniformes.
+Donnez à votre agent IA (Claude, ChatGPT, Cursor, n8n, tout client MCP) un accès en direct aux **offres d'emploi ouvertes de toute entreprise** qui recrute via **Greenhouse, Lever ou Ashby**. L'agent transmet des noms d'entreprises, le serveur détecte l'ATS et renvoie des données d'offres claires et uniformes.
 
 ## Outils
 
@@ -25,11 +25,11 @@ Donnez à votre agent IA (Claude, ChatGPT, Cursor, n8n, tout client MCP) un acc�
 
 - « Liste toutes les offres ouvertes en ingénierie chez Stripe, Notion et Linear qui sont en télétravail. »
 - « Parmi ces 20 startups fintech, lesquelles recrutent un product designer à Londres ? »
-- « Combien d'offres Ramp a-t-elle ouvertes en ce moment, et dans quels départements ? »
+- « Combien d'offres ouvertes Ramp a-t-elle en ce moment, et dans quels départements ? »
 
 ## Connexion
 
-Ajoutez cette URL à votre client MCP, avec votre jeton d'API Apify en tant que jeton Bearer :
+Ajoutez cette URL à votre client MCP, avec votre jeton d'API Apify comme Bearer token :
 
 ```
 https://capable-coach--ats-jobs-mcp-server.apify.actor/mcp
@@ -66,7 +66,7 @@ Rechercher 3 entreprises avec 40 offres correspondantes coûte environ $0.04.
 
 ## Source des données
 
-Uniquement les API publiques officielles des pages d'offres de Greenhouse, Lever et Ashby. Aucune connexion, aucun cookie, aucune donnée personnelle.
+Uniquement les API publiques officielles des pages d'offres de Greenhouse, Lever et Ashby. Aucune authentification, aucun cookie, aucune donnée personnelle.
 
 Vous avez besoin d'un export en lot plutôt que d'un outil pour agent ? Utilisez [Greenhouse, Lever & Ashby Jobs API](https://apify.com/capable_coach/ats-jobs-scraper).
 

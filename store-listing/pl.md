@@ -18,20 +18,20 @@ Serwer MCP dla agentów AI: otwarte oferty pracy dowolnej firmy z Greenhouse, Le
 
 Daj swojemu agentowi AI (Claude, ChatGPT, Cursor, n8n, dowolny klient MCP) dostęp na żywo do **otwartych ofert pracy w dowolnej firmie**, która rekrutuje przez **Greenhouse, Lever lub Ashby**. Agent podaje nazwy firm, serwer wykrywa ATS i zwraca czyste, ujednolicone dane o ofertach.
 
-## Tools
+## Narzędzia
 
-| Tool | Co zwraca |
+| Narzędzie | Co zwraca |
 | --- | --- |
-| `search_company_jobs` | Otwarte oferty dla maksymalnie 25 firm w jednym wywołaniu: tytuł, lokalizacja, znacznik pracy zdalnej, dział, rodzaj zatrudnienia, wynagrodzenie (jeśli opublikowano), data publikacji, URL aplikacji. Filtry: słowo kluczowe, lokalizacja, tylko praca zdalna. |
+| `search_company_jobs` | Otwarte oferty dla maksymalnie 25 firm w jednym wywołaniu: tytuł, lokalizacja, znacznik pracy zdalnej, dział, rodzaj zatrudnienia, wynagrodzenie (jeśli opublikowano), data publikacji, adres URL do aplikowania. Filtry: słowo kluczowe, lokalizacja, tylko praca zdalna. |
 | `detect_company_ats` | Z jakiego ATS korzysta każda firma (Greenhouse, Lever lub Ashby) i ile ma otwartych ofert. |
 
-## Example prompts
+## Przykładowe polecenia
 
-- „Wypisz wszystkie otwarte oferty inżynierskie w Stripe, Notion i Linear, które są zdalne."
-- „Która z tych 20 fintechowych startupów szuka product designera w Londynie?"
-- „Ile otwartych ofert ma teraz Ramp i w jakich działach?"
+- „Wypisz wszystkie otwarte oferty inżynierskie w Stripe, Notion i Linear, które są zdalne.”
+- „Które z tych 20 fintechowych startupów szukają product designera w Londynie?”
+- „Ile otwartych ofert ma teraz Ramp i w jakich działach?”
 
-## Connect
+## Połączenie
 
 Dodaj ten adres URL do swojego klienta MCP, używając tokena API Apify jako tokena Bearer:
 
@@ -41,12 +41,12 @@ https://capable-coach--ats-jobs-mcp-server.apify.actor/mcp
 
 Możesz też użyć serwera MCP Apify: `https://mcp.apify.com?actors=capable_coach/ats-jobs-mcp-server`.
 
-## Hosted or self-hosted
+## Hostowane lub na własnym serwerze
 
 - **Hostowane (najprościej):** użyj powyższego adresu URL na [Apify](https://apify.com/capable_coach/ats-jobs-mcp-server). Nic nie instalujesz, płacisz za wynik.
-- **Własny hosting:** to repozytorium zawiera pełny kod źródłowy Actora Apify (TypeScript, Streamable HTTP pod `/mcp`). Wdróż go na własnym koncie Apify poleceniem `apify push`.
+- **Na własnym serwerze:** to repozytorium zawiera pełny kod źródłowy Actora Apify (TypeScript, Streamable HTTP pod `/mcp`). Wdróż go na własnym koncie Apify poleceniem `apify push`.
 
-### Claude Desktop / Cursor config
+### Konfiguracja Claude Desktop / Cursor
 
 ```json
 {
@@ -59,7 +59,7 @@ Możesz też użyć serwera MCP Apify: `https://mcp.apify.com?actors=capable_coa
 }
 ```
 
-## Pricing
+## Cennik
 
 Płatność za wynik, bez abonamentu:
 
@@ -68,7 +68,7 @@ Płatność za wynik, bez abonamentu:
 
 Wyszukanie ofert w 3 firmach, z 40 pasującymi wynikami, kosztuje około $0.04.
 
-## Data source
+## Źródło danych
 
 Wyłącznie oficjalne publiczne API stron z ofertami pracy Greenhouse, Lever i Ashby. Bez logowania, bez plików cookie, bez danych osobowych.
 

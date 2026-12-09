@@ -27,7 +27,7 @@ Anna tekoälyagentillesi (Claude, ChatGPT, Cursor, n8n tai mikä tahansa MCP-asi
 
 ## Esimerkkikehotteet
 
-- "Listaa kaikki Stripen, Notionin ja Linearin avoimet etäpainotteiset engineering-roolit."
+- "Listaa kaikki Stripen, Notionin ja Linearin avoimet engineering-roolit, jotka voi tehdä etänä."
 - "Mitkä näistä 20 fintech-startupista hakevat product designeria Lontooseen?"
 - "Kuinka monta avointa työpaikkaa Rampilla on juuri nyt, ja missä osastoissa?"
 
@@ -72,6 +72,6 @@ Haku 3 yrityksestä ja 40 osuvasta työpaikasta maksaa noin $0.04.
 
 Vain Greenhousen, Leverin ja Ashbyn viralliset julkiset työpaikkailmoitusten rajapinnat. Ei kirjautumista, ei evästeitä, ei henkilötietoja.
 
-Tarvitsetko erätiedoston agenttityökalun sijaan? Käytä [Greenhouse, Lever & Ashby Jobs API:a](https://apify.com/capable_coach/ats-jobs-scraper).
+Tarvitsetko eräviemmin agenttityökalun sijaan? Käytä [Greenhouse, Lever & Ashby Jobs API:a](https://apify.com/capable_coach/ats-jobs-scraper).
 
 Ylläpitäjä: Jules Imbert. Kysyttävää tai puuttuuko jokin ATS? Avaa issue tässä repositoriossa.
