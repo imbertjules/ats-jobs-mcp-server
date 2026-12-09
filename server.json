@@ -1,12 +1,21 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.imbertjules/ats-jobs-mcp-server",
+  "title": "Jobs MCP Server: Greenhouse, Lever & Ashby",
   "description": "MCP server giving AI agents live job postings from Greenhouse, Lever and Ashby.",
   "repository": {
     "url": "https://github.com/imbertjules/ats-jobs-mcp-server",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "websiteUrl": "https://apify.com/capable_coach/ats-jobs-mcp-server",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/imbertjules/ats-jobs-mcp-server/main/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
@@ -14,7 +23,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer <your Apify API token>",
+          "description": "Apify API token as a Bearer value: Bearer <token>",
           "isRequired": true,
           "isSecret": true
         }
