@@ -1,3 +1,5 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
+
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { Actor, log } from 'apify';
@@ -5,7 +7,23 @@ import cors from 'cors';
 import express, { type Request, type Response } from 'express';
 import { z } from 'zod';
 
+const SERVER_VERSION = '1.0.1';
+
+/** Apify sets this on each standby request. Multi-tenant charging requires it. */
+const requestIds = new AsyncLocalStorage<string | undefined>();
+
 await Actor.init();
+
+function singleHeader(value: string | string[] | undefined): string | undefined {
+    const raw = Array.isArray(value) ? value[0] : value;
+    const trimmed = raw?.trim();
+    return trimmed || undefined;
+}
+
+async function charge(eventName: string, count: number): Promise<void> {
+    const requestId = requestIds.getStore();
+    await Actor.charge({ eventName, count, ...(requestId ? { requestId } : {}) });
+}
 
 // ---------- ATS helpers ----------
 
@@ -28,7 +46,10 @@ interface Job {
 const UA = 'Mozilla/5.0 (compatible; ats-jobs-mcp/1.0; +https://apify.com/capable_coach)';
 
 async function getJson(url: string): Promise<unknown | null> {
-    const res = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/json' } });
+    const res = await fetch(url, {
+        headers: { 'user-agent': UA, accept: 'application/json' },
+        signal: AbortSignal.timeout(20_000),
+    });
     if (res.status === 404) return null;
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
     return res.json();
@@ -133,7 +154,10 @@ async function fetchCompany(input: string): Promise<{ company: string; ats: Ats 
 // ---------- Self-test (normal run with input {"selfTest": ["stripe", ...]}) ----------
 
 const selfTestInput = await Actor.getInput<{ selfTest?: string[] }>();
-if (selfTestInput?.selfTest?.length) {
+const standby = Actor.getEnv().metaOrigin === 'STANDBY';
+if (standby && selfTestInput?.selfTest?.length) {
+    log.info('Ignoring selfTest input in standby mode so the MCP server can listen.');
+} else if (selfTestInput?.selfTest?.length) {
     for (const c of selfTestInput.selfTest) {
         const r = await fetchCompany(c);
         await Actor.pushData({ company: r.company, ats: r.ats, openJobs: r.jobs.length, error: r.error ?? null, sample: r.jobs.slice(0, 2) });
@@ -147,7 +171,7 @@ const JOB_EVENT = 'job';
 const LOOKUP_EVENT = 'company-lookup';
 
 function getServer() {
-    const server = new McpServer({ name: 'ats-jobs-mcp', version: '1.0.0' });
+    const server = new McpServer({ name: 'ats-jobs-mcp', version: SERVER_VERSION });
 
     server.registerTool(
         'search_company_jobs',
@@ -169,6 +193,7 @@ function getServer() {
                 remoteOnly: z.boolean().optional().describe('Only keep remote jobs.'),
                 maxJobsPerCompany: z.number().int().min(1).max(200).optional().describe('Maximum jobs returned per company (default 50).'),
             },
+            annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
         },
         async ({ companies, keyword, location, remoteOnly, maxJobsPerCompany }) => {
             const max = maxJobsPerCompany ?? 50;
@@ -183,7 +208,7 @@ function getServer() {
                 if (remoteOnly) jobs = jobs.filter((j) => j.remote);
                 out.push(...jobs.slice(0, max));
             }
-            if (out.length > 0) await Actor.charge({ eventName: JOB_EVENT, count: out.length });
+            if (out.length > 0) await charge(JOB_EVENT, out.length);
             const summary = { totalJobs: out.length, companiesNotFound: notFound, jobs: out };
             return {
                 content: [{ type: 'text', text: JSON.stringify(summary) }],
@@ -202,12 +227,13 @@ function getServer() {
             inputSchema: {
                 companies: z.array(z.string()).min(1).max(25).describe('Company slugs or career-page URLs.'),
             },
+            annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
         },
         async ({ companies }) => {
             const results = await Promise.all(companies.map(fetchCompany));
             const rows = results.map((r) => ({ company: r.company, ats: r.ats, openJobs: r.jobs.length, error: r.error ?? null }));
             const found = rows.filter((r) => r.ats).length;
-            if (found > 0) await Actor.charge({ eventName: LOOKUP_EVENT, count: found });
+            if (found > 0) await charge(LOOKUP_EVENT, found);
             const summary = { companies: rows };
             return { content: [{ type: 'text', text: JSON.stringify(summary) }], structuredContent: summary };
         },
@@ -223,21 +249,24 @@ app.use(express.json());
 app.use(cors({ origin: '*', exposedHeaders: ['Mcp-Session-Id'] }));
 
 app.post('/mcp', async (req: Request, res: Response) => {
-    const server = getServer();
-    try {
-        const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
-        res.on('close', () => {
-            void transport.close();
-            void server.close();
-        });
-        await server.connect(transport);
-        await transport.handleRequest(req, res, req.body);
-    } catch (error) {
-        log.error('Error handling MCP request', { error: String(error) });
-        if (!res.headersSent) {
-            res.status(500).json({ jsonrpc: '2.0', error: { code: -32603, message: 'Internal server error' }, id: null });
+    const requestId = singleHeader(req.headers['x-actor-request-id']);
+    await requestIds.run(requestId, async () => {
+        const server = getServer();
+        try {
+            const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
+            res.on('close', () => {
+                void transport.close();
+                void server.close();
+            });
+            await server.connect(transport);
+            await transport.handleRequest(req, res, req.body);
+        } catch (error) {
+            log.error('Error handling MCP request', { error: String(error) });
+            if (!res.headersSent) {
+                res.status(500).json({ jsonrpc: '2.0', error: { code: -32603, message: 'Internal server error' }, id: null });
+            }
         }
-    }
+    });
 });
 
 const notAllowed = (_req: Request, res: Response) => {
@@ -245,6 +274,44 @@ const notAllowed = (_req: Request, res: Response) => {
 };
 app.get('/mcp', notAllowed);
 app.delete('/mcp', notAllowed);
+
+app.get('/.well-known/mcp/server-card.json', (_req: Request, res: Response) => {
+    res.json({
+        serverInfo: { name: 'ats-jobs-mcp', version: SERVER_VERSION },
+        authentication: { required: true, schemes: ['bearer'] },
+        tools: [
+            {
+                name: 'search_company_jobs',
+                description:
+                    'Open jobs from public Greenhouse, Lever or Ashby boards for the given companies. Filters: keyword, location, remote only.',
+                inputSchema: {
+                    type: 'object',
+                    properties: {
+                        companies: { type: 'array', items: { type: 'string' }, minItems: 1, maxItems: 25 },
+                        keyword: { type: 'string' },
+                        location: { type: 'string' },
+                        remoteOnly: { type: 'boolean' },
+                        maxJobsPerCompany: { type: 'integer', minimum: 1, maximum: 200 },
+                    },
+                    required: ['companies'],
+                },
+            },
+            {
+                name: 'detect_company_ats',
+                description: 'Which of Greenhouse, Lever or Ashby each company uses, and how many jobs are open.',
+                inputSchema: {
+                    type: 'object',
+                    properties: {
+                        companies: { type: 'array', items: { type: 'string' }, minItems: 1, maxItems: 25 },
+                    },
+                    required: ['companies'],
+                },
+            },
+        ],
+        resources: [],
+        prompts: [],
+    });
+});
 
 app.get('/', (req: Request, res: Response) => {
     if (req.headers['x-apify-container-server-readiness-probe']) {

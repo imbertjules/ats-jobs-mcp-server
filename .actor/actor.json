@@ -3,7 +3,7 @@
     "name": "ats-jobs-mcp-server",
     "title": "Jobs MCP Server: Greenhouse, Lever & Ashby",
     "description": "MCP server that gives AI agents open jobs from any company's Greenhouse, Lever or Ashby career board.",
-    "version": "1.0",
+    "version": "1.0.1",
     "buildTag": "latest",
     "usesStandbyMode": true,
     "inputSchema": {
@@ -16,7 +16,7 @@
                 "title": "Self-test companies",
                 "type": "array",
                 "editor": "stringList",
-                "description": "Health check only: company slugs to fetch once, results go to the dataset. Leave empty for normal MCP use."
+                "description": "One-shot health check: company slugs to fetch once. Results go to the dataset, then the run exits. Ignored in standby mode so /mcp still starts. Leave empty for normal MCP use."
             }
         },
         "required": []

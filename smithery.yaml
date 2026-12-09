@@ -1,0 +1,31 @@
+# Hosted Streamable HTTP MCP server. Smithery reads name, target and startCommand.
+# Icon, long description and tags are set in the Smithery panel from listings/smithery.md.
+# This file is not a publication. Do not run `smithery mcp publish` from CI.
+# https://smithery.ai/docs/build/project-config
+
+name: ats-jobs-mcp-server
+target: remote
+
+startCommand:
+  type: streamableHttp
+  url: https://capable-coach--ats-jobs-mcp-server.apify.actor/mcp
+  configSchema:
+    type: object
+    title: Apify API token
+    properties:
+      apifyToken:
+        type: string
+        title: Apify API token
+        description: >-
+          Authorization header forwarded to the Apify standby URL. Paste the
+          word Bearer, a space, then the token from
+          https://console.apify.com/account/integrations.
+        x-from:
+          header: authorization
+        x-to:
+          header: Authorization
+    required:
+      - apifyToken
+    additionalProperties: false
+  exampleConfig:
+    apifyToken: "Bearer <APIFY_TOKEN>"
