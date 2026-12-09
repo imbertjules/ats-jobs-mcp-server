@@ -59,3 +59,7 @@ Only the official public job-board APIs of Greenhouse, Lever and Ashby. No login
 Need a batch export instead of an agent tool? Use [Greenhouse, Lever & Ashby Jobs API](https://apify.com/capable_coach/ats-jobs-scraper).
 
 Maintained by Jules Imbert. Questions or a missing ATS? Open an issue in this repository.
+
+## Translations
+
+Apify Store shows this English README by default. Localized **README** copies and **short descriptions** for Console / SEO are in the repository: see [i18n/INDEX.md](i18n/INDEX.md) and [store-listing/](store-listing/).
