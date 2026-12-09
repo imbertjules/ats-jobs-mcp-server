@@ -6,7 +6,8 @@
   "license": "MIT",
   "scripts": {
     "build": "tsc",
-    "start:prod": "node dist/main.js"
+    "start:prod": "node dist/main.js",
+    "i18n:sync": "node scripts/sync-i18n.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.17.5",
