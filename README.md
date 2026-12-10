@@ -1,5 +1,7 @@
 # Jobs MCP Server: Greenhouse, Lever & Ashby
 
+[![ats-jobs-mcp-server MCP server](https://glama.ai/mcp/servers/imbertjules/ats-jobs-mcp-server/badge)](https://glama.ai/mcp/servers/imbertjules/ats-jobs-mcp-server)
+
 Live open jobs from any company that hires through Greenhouse, Lever or Ashby. Pass company slugs or career-page URLs to an MCP client. The server detects the ATS and returns the same job fields for every board.
 
 <img src="icon.png" alt="ATS Jobs icon: three job cards, the first marked open" width="128" height="128" />
@@ -116,3 +118,7 @@ MIT. Maintained by Jules Imbert. Questions or a missing ATS: open an issue in th
 ## Translations
 
 Apify Store shows this English README by default. Localized **README** copies and **short descriptions** for Console / SEO are in the repository: see [i18n/INDEX.md](i18n/INDEX.md) and [store-listing/](store-listing/).
+
+## Try it on Glama
+
+This server is listed on [Glama](https://glama.ai/mcp/servers/imbertjules/ats-jobs-mcp-server). There you can browse its tools, check its quality score, and test it online with MCP Inspector before installing it.
