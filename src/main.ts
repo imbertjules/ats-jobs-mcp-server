@@ -2,10 +2,13 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
-import { Actor, log } from 'apify';
+import { Actor, Configuration, log } from 'apify';
 import cors from 'cors';
 import express, { type Request, type Response } from 'express';
 import { z } from 'zod';
+
+import { type Ats, parseCompany } from './company.js';
+import { isServerRun } from './server-run.js';
 
 const SERVER_VERSION = '1.0.1';
 
@@ -26,8 +29,6 @@ async function charge(eventName: string, count: number): Promise<void> {
 }
 
 // ---------- ATS helpers ----------
-
-type Ats = 'greenhouse' | 'lever' | 'ashby';
 
 interface Job {
     company: string;
@@ -53,20 +54,6 @@ async function getJson(url: string): Promise<unknown | null> {
     if (res.status === 404) return null;
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
     return res.json();
-}
-
-/** Turns "stripe", "https://boards.greenhouse.io/stripe", "jobs.lever.co/plaid"... into { slug, ats? } */
-export function parseCompany(input: string): { slug: string; ats?: Ats } {
-    const raw = input.trim();
-    const m = raw.match(/^(?:https?:\/\/)?([^/]+)\/([^/?#]+)/i);
-    if (m) {
-        const host = m[1].toLowerCase();
-        const slug = m[2];
-        if (host.includes('greenhouse.io')) return { slug, ats: 'greenhouse' };
-        if (host.includes('lever.co')) return { slug, ats: 'lever' };
-        if (host.includes('ashbyhq.com')) return { slug, ats: 'ashby' };
-    }
-    return { slug: raw.toLowerCase().replace(/[^a-z0-9-]/g, '') };
 }
 
 const isRemote = (s: string | null | undefined) => !!s && /remote|anywhere|distributed/i.test(s);
@@ -149,20 +136,6 @@ async function fetchCompany(input: string): Promise<{ company: string; ats: Ats 
         }
     }
     return { company: slug, ats: null, jobs: [], error: 'No public Greenhouse, Lever or Ashby job board found for this company slug.' };
-}
-
-// ---------- Self-test (normal run with input {"selfTest": ["stripe", ...]}) ----------
-
-const selfTestInput = await Actor.getInput<{ selfTest?: string[] }>();
-const standby = Actor.getEnv().metaOrigin === 'STANDBY';
-if (standby && selfTestInput?.selfTest?.length) {
-    log.info('Ignoring selfTest input in standby mode so the MCP server can listen.');
-} else if (selfTestInput?.selfTest?.length) {
-    for (const c of selfTestInput.selfTest) {
-        const r = await fetchCompany(c);
-        await Actor.pushData({ company: r.company, ats: r.ats, openJobs: r.jobs.length, error: r.error ?? null, sample: r.jobs.slice(0, 2) });
-    }
-    await Actor.exit();
 }
 
 // ---------- MCP server ----------
@@ -314,17 +287,41 @@ app.get('/.well-known/mcp/server-card.json', (_req: Request, res: Response) => {
 });
 
 app.get('/', (req: Request, res: Response) => {
+    res.status(200).type('text/plain');
     if (req.headers['x-apify-container-server-readiness-probe']) {
-        res.end('ok\n');
+        res.send('ok\n');
         return;
     }
-    res.type('text/plain').send(
-        'ATS Jobs MCP server (Greenhouse, Lever, Ashby). Connect your MCP client to the /mcp endpoint with your Apify token.\n',
-    );
+    res.send('ATS Jobs MCP server (Greenhouse, Lever, Ashby). Connect your MCP client to the /mcp endpoint with your Apify token.\n');
 });
 
-const PORT = Number(process.env.APIFY_CONTAINER_PORT ?? process.env.ACTOR_WEB_SERVER_PORT ?? 3000);
-app.listen(PORT, () => log.info(`ATS Jobs MCP server listening on port ${PORT}`));
+const config = Configuration.getGlobalConfig();
+const PORT = config.get('containerPort');
+await new Promise<void>((resolve) => {
+    app.listen(PORT, () => {
+        log.info(`ATS Jobs MCP server listening on port ${PORT}`);
+        resolve();
+    });
+});
+
+// One-shot health check for input-interface runs only ({"selfTest": ["stripe", ...]}).
+const selfTestInput = await Actor.getInput<{ selfTest?: string[] }>();
+const serverRun = isServerRun(config);
+if (serverRun && selfTestInput?.selfTest?.length) {
+    log.info('Ignoring selfTest on a server-interface run so /mcp stays available.');
+} else if (selfTestInput?.selfTest?.length) {
+    for (const c of selfTestInput.selfTest) {
+        const r = await fetchCompany(c);
+        await Actor.pushData({
+            company: r.company,
+            ats: r.ats,
+            openJobs: r.jobs.length,
+            error: r.error ?? null,
+            sample: r.jobs.slice(0, 2),
+        });
+    }
+    await Actor.exit();
+}
 
 process.on('SIGINT', async () => {
     await Actor.exit();
